@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Site — Crypto Trading Education Platform (Demo)</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Digital<span>Site</span></div>
+    <nav id="nav">
+      <button data-view="currencies" class="active">Currencies</button>
+      <button data-view="courses">Courses</button>
+      <button data-view="experts">Experts</button>
+      <button data-view="recommendations">Recommendations</button>
+      <button data-view="account">Account</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-currencies" class="view active">
+      <h1>Tracked Currencies</h1>
+      <p class="muted">Live-looking demo data with an on-demand rule-based trading signal (SMA crossover + RSI). Not financial advice.</p>
+      <div id="currency-list" class="grid"></div>
+    </section>
+
+    <section id="view-courses" class="view">
+      <h1>Courses</h1>
+      <div class="tabs">
+        <button data-level="" class="tab active">All</button>
+        <button data-level="beginner" class="tab">Beginner</button>
+        <button data-level="investor" class="tab">Investor</button>
+      </div>
+      <div id="course-list" class="grid"></div>
+    </section>
+
+    <section id="view-experts" class="view">
+      <h1>Certified Experts</h1>
+      <div id="expert-list" class="grid"></div>
+    </section>
+
+    <section id="view-recommendations" class="view">
+      <h1>Recommendations</h1>
+      <div id="rec-list" class="stack"></div>
+    </section>
+
+    <section id="view-account" class="view">
+      <h1>Account</h1>
+      <div id="account-logged-out">
+        <div class="auth-forms">
+          <form id="login-form" class="card">
+            <h2>Login</h2>
+            <input required type="email" name="email" placeholder="Email" />
+            <input required type="password" name="password" placeholder="Password" />
+            <button type="submit">Login</button>
+            <p class="hint">Demo: admin@digitalsite.test / Admin@12345</p>
+          </form>
+          <form id="register-form" class="card">
+            <h2>Register</h2>
+            <input required type="text" name="name" placeholder="Full name" />
+            <input required type="email" name="email" placeholder="Email" />
+            <input required type="password" name="password" placeholder="Password (min 8 chars)" />
+            <select name="role">
+              <option value="beginner">Beginner</option>
+              <option value="investor">Investor</option>
+            </select>
+            <button type="submit">Create account</button>
+          </form>
+        </div>
+      </div>
+      <div id="account-logged-in" class="hidden">
+        <div class="card">
+          <p><strong id="me-name"></strong> — <span id="me-role"></span></p>
+          <p class="muted" id="me-email"></p>
+          <button id="logout-btn">Log out</button>
+        </div>
+        <h2>Record a Deposit</h2>
+        <form id="deposit-form" class="card inline-form">
+          <input required type="text" name="currency" placeholder="e.g. BTC" />
+          <input required type="number" step="any" min="0.00000001" name="amount" placeholder="Amount" />
+          <button type="submit">Add deposit</button>
+        </form>
+        <div id="deposit-list" class="stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+:root {
+  --navy: #1f3864;
+  --blue: #2e5395;
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --border: #e3e6ee;
+  --buy: #1a9e63;
+  --sell: #d64545;
+  --hold: #b98900;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: #222;
+}
+
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand { font-size: 20px; font-weight: 700; }
+.brand span { color: #7fb0ff; }
+
+nav button {
+  background: transparent;
+  border: none;
+  color: #cdd8ee;
+  padding: 8px 14px;
+  margin-left: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+nav button:hover { background: rgba(255,255,255,0.1); }
+nav button.active { background: var(--blue); color: #fff; }
+
+main { max-width: 980px; margin: 0 auto; padding: 24px; }
+
+h1 { color: var(--navy); margin-bottom: 4px; }
+.muted { color: #666; margin-top: 0; }
+
+.view { display: none; }
+.view.active { display: block; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.stack { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.currency-card h3 { margin: 0 0 4px; color: var(--navy); }
+.currency-card .price { font-size: 20px; font-weight: 700; }
+.signal-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 8px;
+}
+.signal-BUY { background: var(--buy); }
+.signal-SELL { background: var(--sell); }
+.signal-HOLD { background: var(--hold); }
+
+.signal-btn {
+  margin-top: 10px;
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.signal-btn:hover { background: var(--blue); color: #fff; }
+
+.tabs { display: flex; gap: 8px; margin-top: 10px; }
+.tab {
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.auth-forms { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+.auth-forms .card { flex: 1; min-width: 260px; }
+
+form input, form select {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.inline-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.inline-form input { width: auto; flex: 1; margin: 0; }
+
+button[type="submit"], #logout-btn {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button[type="submit"]:hover, #logout-btn:hover { background: var(--navy); }
+
+.hint { font-size: 12px; color: #888; }
+.hidden { display: none !important; }
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #222;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translateY(0); }

@@ -1,0 +1,38 @@
+{
+  "name": "digital-site",
+  "version": "1.0.0",
+  "description": "Digital Site \u2014 a bilingual (EN/AR) crypto-education & trading-guidance platform with human-expert advisory content and an algorithmic (rule-based) trading-signal engine. Companion implementation for the 'Trading Stock Over Digital Site' graduation project.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/utils/seed.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "cryptocurrency",
+    "fintech",
+    "trading-education",
+    "laravel-companion",
+    "nodejs",
+    "express",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "lowdb": "^7.0.1",
+    "morgan": "^1.11.0",
+    "uuid": "^14.0.1"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
